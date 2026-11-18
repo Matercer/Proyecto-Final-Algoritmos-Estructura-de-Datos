@@ -1,4 +1,4 @@
-package explorador.ui.Componentes;
+package explorador.ui.componentes;
 
 public class TemaUI {
 
