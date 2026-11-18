@@ -1,4 +1,4 @@
-package explorador.Ui;
+package explorador.ui;
 
 public class PanelExperimento {
 
