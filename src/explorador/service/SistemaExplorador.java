@@ -6,6 +6,7 @@ import explorador.structure.abb.*;
 import explorador.structure.avl.*;
 import explorador.persistence.GestorCSV;
 import java.io.IOException;
+import java.util.Locale;
 
 public final class SistemaExplorador {
     private ArbolNario jerarquia;
@@ -67,6 +68,36 @@ public final class SistemaExplorador {
             return null;
         NodoNario n = buscarNombreGlobal(nombre);
         return n != null && n.getElemento() instanceof Archivo ? n : null;
+    }
+
+    /**
+     * Busqueda flexible: encuentra archivos por parte de su nombre sin importar su
+     * extension y sin distinguir mayusculas de minusculas.
+     * No modifica ni reemplaza el indice AVL (que sigue siendo de clave exacta).
+     * Complejidad: O(N) sobre la jerarquia N-aria.
+     */
+    public NodoNario[] buscarArchivos(String consulta) {
+        if (jerarquia == null || consulta == null || consulta.isBlank()) {
+            return new NodoNario[0];
+        }
+        String filtro = consulta.trim().toLowerCase(Locale.ROOT);
+        NodoNario[] temporal = new NodoNario[jerarquia.contarNodos()];
+        int cantidad = reunirCoincidencias(jerarquia.getRaiz(), filtro, temporal, 0);
+        NodoNario[] resultados = new NodoNario[cantidad];
+        System.arraycopy(temporal, 0, resultados, 0, cantidad);
+        return resultados;
+    }
+
+    private int reunirCoincidencias(NodoNario nodo, String filtro,
+            NodoNario[] resultados, int cantidad) {
+        if (nodo.getElemento() instanceof Archivo
+                && nodo.getElemento().getNombre().toLowerCase(Locale.ROOT).contains(filtro)) {
+            resultados[cantidad++] = nodo;
+        }
+        for (NodoNario hijo = nodo.getPrimerHijo(); hijo != null; hijo = hijo.getHermanoDerecho()) {
+            cantidad = reunirCoincidencias(hijo, filtro, resultados, cantidad);
+        }
+        return cantidad;
     }
 
     public boolean crearCarpeta(int padreId, String nombre) {
