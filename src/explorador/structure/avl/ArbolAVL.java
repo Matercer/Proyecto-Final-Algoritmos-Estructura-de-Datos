@@ -20,6 +20,7 @@ public class ArbolAVL<T extends Comparable<T>> {
         n.setAltura(1 + Math.max(h(n.getIzquierdo()), h(n.getDerecho())));
     }
 
+    // Factor Equilibrio
     private int fe(NodoAVL<T> n) {
         return n == null ? 0 : h(n.getIzquierdo()) - h(n.getDerecho());
     }
