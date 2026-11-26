@@ -20,8 +20,9 @@ public final class ComparadorArboles {
             claves[i] = String.format("%08d", i);
         }
 
+        // Algoritmo Mezcla Fisher-Yates(aleatorio)
         if (aleatorio) {
-            Random random = new Random(2026);
+            Random random = new Random(2026); // Semilla fija
 
             for (int i = n - 1; i > 0; i--) {
                 int j = random.nextInt(i + 1);
@@ -32,6 +33,7 @@ public final class ComparadorArboles {
             }
         }
 
+        // Insertamos mismas claves en ambos arboles
         ArbolABB<String> abb = new ArbolABB<>();
         ArbolAVL<String> avl = new ArbolAVL<>();
 
@@ -40,6 +42,7 @@ public final class ComparadorArboles {
             avl.insertar(clave);
         }
 
+        // Se reinician contadores
         abb.reiniciarComparaciones();
         avl.reiniciarComparaciones();
 
