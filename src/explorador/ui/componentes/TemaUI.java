@@ -12,7 +12,7 @@ public final class TemaUI {
 
     public static final Color COLOR_PRIMARIO = new Color(122, 115, 98);
 
-    public static final Color COLOR_HOVER = new Color(94, 69, 11);
+    public static final Color COLOR_HOVER = new Color(16, 73, 80);
 
     public static final Color COLOR_TEXTO = new Color(79, 68, 68);
 
@@ -20,9 +20,25 @@ public final class TemaUI {
 
     public static final Color COLOR_TEXTO_HOVER = Color.WHITE;
 
+    public static final Color COLOR_TEXTO_BOTON = Color.WHITE;
+
+    public static final Color COLOR_BORDE_BOTON = new Color(12, 58, 64);
+
     public static final Color COLOR_BORDE = new Color(250, 127, 127);
 
-    public static final Color COLOR_BOTON = new Color(134, 247, 232);
+    public static final Color COLOR_BOTON = new Color(23, 107, 114);
+
+    // Colores semanticos: identifican la finalidad de cada accion
+    public static final Color COLOR_CARPETA = new Color(41, 107, 73);
+    public static final Color COLOR_CARPETA_HOVER = new Color(29, 78, 53);
+    public static final Color COLOR_ARCHIVO = new Color(52, 87, 143);
+    public static final Color COLOR_ARCHIVO_HOVER = new Color(37, 65, 107);
+    public static final Color COLOR_ELIMINAR = new Color(171, 51, 66);
+    public static final Color COLOR_ELIMINAR_HOVER = new Color(126, 35, 48);
+    public static final Color COLOR_DETALLES = new Color(90, 70, 125);
+    public static final Color COLOR_DETALLES_HOVER = new Color(65, 49, 94);
+    public static final Color COLOR_ACTUALIZAR = new Color(99, 83, 64);
+    public static final Color COLOR_ACTUALIZAR_HOVER = new Color(70, 57, 43);
 
     public static final Color COLOR_TITULO = Color.WHITE;
 

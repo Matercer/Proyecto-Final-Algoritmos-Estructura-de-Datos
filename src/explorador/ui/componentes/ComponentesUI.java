@@ -11,44 +11,55 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.plaf.basic.BasicButtonUI;
 
-public class ComponentesUI {
+public final class ComponentesUI {
 
     private ComponentesUI() {
 
     }
 
     // Botones
-    public static JButton crearBoton(String texto) {
-        JButton boton = new JButton(texto);
-        boton.setBackground(TemaUI.COLOR_BOTON);
-        boton.setFont(TemaUI.FUENTE_BOTON);
-        boton.setForeground(TemaUI.COLOR_TEXTO_SECUNDARIO);
 
-        boton.setFocusPainted(false);
-        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    public static JButton crearBoton(String texto) {
+        return crearBoton(texto, TemaUI.COLOR_BOTON, TemaUI.COLOR_HOVER);
+    }
+
+    public static JButton crearBoton(String texto, Color colorNormal, Color colorHover) {
+        JButton boton = new JButton(texto);
+
+        boton.setUI(new BasicButtonUI());
+        boton.setBackground(colorNormal);
+        boton.setForeground(TemaUI.COLOR_TEXTO_BOTON);
+        boton.setFont(TemaUI.FUENTE_BOTON);
 
         boton.setOpaque(true);
         boton.setContentAreaFilled(true);
+        boton.setBorderPainted(true);
+        boton.setFocusPainted(false);
+
+        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        // Evita que el texto se acorte en barras de herramientas Swing.
+        int anchoTexto = boton.getFontMetrics(boton.getFont()).stringWidth(texto);
+        boton.setPreferredSize(new java.awt.Dimension(Math.max(114, anchoTexto + 38), 39));
 
         boton.setBorder(
                 BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(TemaUI.COLOR_BORDE),
-                        BorderFactory.createEmptyBorder(8, 15, 8, 15)));
+                        BorderFactory.createLineBorder(
+                                TemaUI.COLOR_BORDE_BOTON),
+                        BorderFactory.createEmptyBorder(9, 14, 9, 14)));
 
         boton.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
                 if (boton.isEnabled()) {
-                    boton.setBackground(TemaUI.COLOR_HOVER);
-                    boton.setForeground(TemaUI.COLOR_TEXTO_HOVER);
+                    boton.setBackground(colorHover);
                 }
             }
 
             @Override
             public void mouseExited(MouseEvent e) {
-                boton.setBackground(TemaUI.COLOR_BOTON);
-                boton.setForeground(TemaUI.COLOR_TEXTO);
+                boton.setBackground(colorNormal);
             }
         });
 
