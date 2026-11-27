@@ -14,4 +14,6 @@ Implementar los algoritmos aprendidos en clase.
 
 ## Nueva ejecución
 
-1. Por definir los pasos con el pom.xml
+1. Compilar /test/*.java -> resultado = success
+2. Compilar /explorador/Main.java
+3. Probar a su gusto el experimento de insertar(Carpeta o Archivo), actualizar y eliminar
